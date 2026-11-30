@@ -6,6 +6,13 @@ Cobol-Training-Program
 - Learn keyword all 1130
 
 
+
+---
+
+Learning Resources
+
+- [[https://coboltextbook.com/]]
+
 ---
 
 Maintainer
