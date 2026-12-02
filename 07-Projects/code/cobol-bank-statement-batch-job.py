@@ -20,15 +20,25 @@ import sys
 DAT = os.path.join("datasets", "cobol-bank-statement-batch-job.dat")
 
 
+def _separated(cents: int) -> str:
+    """Magnitude with thousands separators and two decimals: 250000 -> '2,500.00'."""
+    whole, frac = divmod(abs(cents), 100)
+    return f"{whole:,}.{frac:02d}"
+
+
 def z_amount(cents: int) -> str:
     """PIC Z,ZZZ,ZZZ,ZZ9.99: 16 characters, leading zeros suppressed, no sign."""
-    return f"{abs(cents) / 100:,.2f}".rjust(16)
+    return _separated(cents).rjust(16)[-16:]
 
 
 def floating_minus(cents: int) -> str:
     """PIC -,---,---,--9.99: 16 characters, a minus against the first digit only when negative."""
-    text = f"{abs(cents) / 100:,.2f}"
-    return ("-" + text if cents < 0 else text).rjust(16)
+    body = _separated(cents)
+    if cents < 0:
+        while len(body) > 15:
+            body = body[1:]
+        return ("-" + body).rjust(16)
+    return body.rjust(16)[-16:]
 
 
 def z_count(n: int) -> str:

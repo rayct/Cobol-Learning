@@ -1,0 +1,4 @@
+1000000120260108D0000AB00000Bad amount                                   | AMOUNT NOT NUMERIC
+100000022026AB01C00000010000Bad date                                     | DATE NOT NUMERIC
+1000000320260111X00000010000Bad type                                     | UNKNOWN TYPE
+1000A00120260104C00000010000Bad account                                  | ACCOUNT NOT NUMERIC

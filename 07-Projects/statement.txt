@@ -1,0 +1,32 @@
+BANK STATEMENT
+
+Account 10000001
+  Date        T  Description                              Amount          Balance
+  2026/01/01  C  Opening deposit                          500.00           500.00
+  2026/01/05  D  Grocery store                            125.50           374.50
+  2026/01/15  D  Rent payment                             300.00            74.50
+  2026/01/20  C  Refund                                   100.00           174.50
+  Debits             425.50  Credits            600.00
+  Closing balance                                                          174.50
+
+Account 10000002
+  Date        T  Description                              Amount          Balance
+  2026/01/02  D  ATM withdrawal                           200.00          -200.00
+  2026/01/10  C  Payroll deposit                          750.00           550.00
+  2026/01/18  D  Coffee shop                               45.99           504.01
+  Debits             245.99  Credits            750.00
+  Closing balance                                                          504.01
+
+Account 10000003
+  Date        T  Description                              Amount          Balance
+  2026/01/03  C  Transfer in                            1,000.00         1,000.00
+  2026/01/09  D  Utility bill                             250.00           750.00
+  2026/01/25  C  Interest                                  32.50           782.50
+  Debits             250.00  Credits          1,032.50
+  Closing balance                                                          782.50
+
+Accounts             :      3
+Transactions accepted:     10
+Transactions rejected:      4
+Total debits         :          921.49
+Total credits        :        2,382.50

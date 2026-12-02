@@ -1,0 +1,37 @@
+BANK STATEMENT
+
+Account 10002345
+  Date        T  Description                              Amount          Balance
+  2026/09/01  C  Salary September                       2,500.00         2,500.00
+  2026/09/03  D  Card purchase grocer                      45.99         2,454.01
+  2026/09/10  D  Rent                                     800.00         1,654.01
+  Debits             845.99  Credits          2,500.00
+  Closing balance                                                        1,654.01
+
+Account 10002346
+  Date        T  Description                              Amount          Balance
+  2026/09/02  C  Transfer in                              100.00           100.00
+  2026/09/04  D  Cash withdrawal                          150.00           -50.00
+  Debits             150.00  Credits            100.00
+  Closing balance                                                          -50.00
+
+Account 10002350
+  Date        T  Description                              Amount          Balance
+  2026/09/01  D  Streaming subscription                    19.99           -19.99
+  2026/09/15  C  Refund                                    50.00            30.01
+  Debits              19.99  Credits             50.00
+  Closing balance                                                           30.01
+
+Account 10002377
+  Date        T  Description                              Amount          Balance
+  2026/09/07  C  Invoice 4471 paid                     12,345.67        12,345.67
+  2026/09/08  D  Supplier payment                       9,999.99         2,345.68
+  2026/09/20  D  Bank fee                                 123.45         2,222.23
+  Debits          10,123.44  Credits         12,345.67
+  Closing balance                                                        2,222.23
+
+Accounts             :      4
+Transactions accepted:     10
+Transactions rejected:      2
+Total debits         :       11,139.42
+Total credits        :       14,995.67
