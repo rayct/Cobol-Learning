@@ -8,7 +8,9 @@
       *>
       *> Simple windowed application
       *> Tectonics:
-      *>   cobc -xj swapp.cob cobweb-agar.cob `agar-config --libs`
+      *>   cobc -x -o swapp swapp.cob cobweb-agar/cobweb-agar.cob \
+      *>        -I cobweb-agar -Q "-Wl,--no-as-needed" \
+      *>        $(agar-config --libs) -Q "-Wl,-rpath,$HOME/.local/lib"
       *>
        >>SOURCE FORMAT IS FIXED
        identification division.
@@ -21,7 +23,7 @@
            function agar-box
            function agar-label
            function agar-button
-           function agar-windowshow
+           function agar-window-show
            function agar-eventloop
            function all intrinsic.
 
@@ -60,7 +62,7 @@
           05 value "s ".
 
        linkage section.
-       01 event usage pointer.
+       01 agar-event usage pointer.
 
        procedure division.
        simple-main.
@@ -78,13 +80,13 @@
                         "upclick", "buttonname", numval(1))
          to agar-button-record
 
-       move agar-windowshow(agar-win, AG-WINDOW-SHOW) to rc
+       move agar-window-show(agar-win, AG-WINDOW-SHOW) to rc
        move agar-eventloop to rc
 
        goback.
 
       *> internal entry point for event callback
-       entry "upclick" using by value event.
+       entry "upclick" using by value agar-event.
            add 1 to total-clicks
            if total-clicks equal 1
                *> tweaking a literal for sake of grammar and spelling
