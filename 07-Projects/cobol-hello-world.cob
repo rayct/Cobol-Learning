@@ -26,6 +26,7 @@ WORKING-STORAGE SECTION.
 01 WS-Sum             PIC S9(4)  VALUE ZERO.
 
 PROCEDURE DIVISION.
+      *> cobol-lint CL002 main-paragraph
 MAIN-PARAGRAPH.
     DISPLAY WS-Greeting
     DISPLAY "Unsigned count : " WS-Unsigned-Count
