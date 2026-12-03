@@ -27,7 +27,7 @@ WORKING-STORAGE SECTION.
 
 *> A numeric item and an alphanumeric view of the same five bytes.
 01 WS-Raw-Holder.
-   05 WS-Raw-Number   PIC 9(3)V99 VALUE 123.45.
+05 WS-Raw-Number   PIC 9(3)V99 VALUE 123.45.
 01 WS-Raw-Bytes REDEFINES WS-Raw-Holder PIC X(5).
 
 PROCEDURE DIVISION.
