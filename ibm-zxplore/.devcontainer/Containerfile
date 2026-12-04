@@ -1,0 +1,31 @@
+
+FROM docker.io/library/node:24-trixie
+
+# Install Java 21 and common development utilities.
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        openjdk-21-jre-headless \
+        git \
+        curl \
+        wget \
+        unzip \
+        zip \
+        openssh-client \
+        ca-certificates \
+        procps \
+        less \
+        vim \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Zowe CLI globally while running as root.
+RUN npm install --global @zowe/cli
+
+# Configure Java.
+ENV JAVA_HOME=/usr/lib/jvm/default-java
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+
+# Use the non-root user supplied by the official Node image.
+USER node
+
+WORKDIR /workspace
+
